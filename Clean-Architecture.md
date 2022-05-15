@@ -12,7 +12,7 @@
 - 모든 외부 요소에 대한 독립성 
   - 비즈니스 로직은 외부 세계와의 인터페이스에 대해 전혀 알지 못한다. 
 
-<img src="https://user-images.githubusercontent.com/56102421/168463621-1fe62210-a560-440e-9926-51b1fa235021.jpg" width="50% />
+<img src="https://user-images.githubusercontent.com/56102421/168463621-1fe62210-a560-440e-9926-51b1fa235021.jpg" width="50%" />
 
 - 동심원 안쪽으로 들어갈수록 고수준의 소프트웨어가 된다.
   - 고수준과 저수준의 의미는 아래와 같다.
