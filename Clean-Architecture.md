@@ -5,17 +5,17 @@
  
 ### 클린 아키텍처 특징
 
-- 프레임워크의 독립성
+1. 프레임워크의 독립성
   - 아키텍처는 소프트웨어 라이브러리의 존재에 의존하지 않는다.
-- 테스트 용이성 
+2. 테스트 용이성 
   - UI, 데이터베이스, API 호출, 또는 외부 요소 없이 테스트가 가능하다.
-- UI 독립성
+3. UI 독립성
   - UI가 수정될 경우 다른 부분을 건들이지 않고 쉽게 변경이 가능하다. 
   - 즉, UI와 비즈니스 로직은 독립되어 있다.
-- 데이터베이스 독립성
+4. 데이터베이스 독립성
   - 데이터베이스가 변경되어도 비즈니스 로직에는 영향을 미치 않는다.
   - 즉, 데이터베이스와 비즈니스 로직은 독립되어 있다.
-- 모든 외부 요소에 대한 독립성 
+5. 모든 외부 요소에 대한 독립성 
   - 비즈니스 로직은 외부 세계와의 인터페이스에 대해 전혀 알지 못한다. 
 
 <img src="https://user-images.githubusercontent.com/56102421/168463621-1fe62210-a560-440e-9926-51b1fa235021.jpg" width="50%" />
@@ -59,21 +59,18 @@
 - Gateways, Controllers, Presenters가 속해 있는 Layer
 - UseCases에서 가장 편리한 데이터 타입에서 DB, UI 등과 같은 외부 프레임워크에 가장 편리한 format으로 변환하는 곳이다.
 
-- iQA 프로젝트에서는 이 층의 구현이 UseCase와 합쳐져 있다.
-- 아래와 같이 UseCase에 선언하고 Presesntation Layer에서 `QuestionInfoList`를 받아서 사용한다.
-
-```swift
-typealias DateString = String
-typealias AnswerCount = Int
-typealias QuestionListInformation = ([Question],[AnswerCount],[DateString])
-
-let questionList = CurrentValueSubject<QuestionInfoList, Never>([])
-```
+- iQA 프로젝트에서는 Repository폴더와 ViewModel이다. 
+- Repository는 가장 바깥 쪽 원인 `SQLiteDatasource`을 UseCase와 이어주며 format을 변환해주는 layer이다.
+- ViewModel은 VC와 UseCase를 이어주는 어댑터로, UseCase의 foramt을 View에서 사용되는 format으로 변환해준다.
 
 ### Frameworks and Drivers
-- 
 
+- 가장 바깥 쪽 레이어이다.
+- 즉, DB나 UI 등과 같은 프레임워크와 도구로 구성된다.
 
+### Crossing boundaries (경계 횡단)
 
-#### 구성하면 생긴 질문?
-- Entity에 쓸데 없는 데이터 구조가 들어가는 경우가 생기는데 어떻게 처리할까? 
+- UseCase가 Repository를 호출해야 한다고 가정해보자.
+- 직접 호출하게 될 경우 의존 규칙을 위배하기 때문에 
+- UseCase가 내부 원의 인터페이스를 호출하도록 하고, 외부 원의 Repository가 그 인터페이스를 구현하도록 만든다. (DIP 원칙)
+
