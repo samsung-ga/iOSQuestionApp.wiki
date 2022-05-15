@@ -1,7 +1,12 @@
-클린 아키텍처에 대한 전체적인 개념 + iOS Question App 프로젝트에 어떤 방식으로 사용하였는가!
+클린 아키텍처에 대한 전체적인 개념 
 
+- 마틴이 고안해 낸 아키텍처 개념
+- 이지만, 사실 모든 소프트웨어가 이러한 비슷한 개념으로 개발되고 있다. 그것을 엉클 밥, 아니 로버트 C.마틴이 정리한 것.
+ 
 ### 클린 아키텍처 특징
 
+- 프레임워크의 독립성
+  - 아키텍처는 소프트웨어 라이브러리의 존재에 의존하지 않는다.
 - 테스트 용이성 
   - UI, 데이터베이스, API 호출, 또는 외부 요소 없이 테스트가 가능하다.
 - UI 독립성
@@ -13,6 +18,7 @@
 - 모든 외부 요소에 대한 독립성 
   - 비즈니스 로직은 외부 세계와의 인터페이스에 대해 전혀 알지 못한다. 
 
+- 
 <img src="https://user-images.githubusercontent.com/56102421/168463621-1fe62210-a560-440e-9926-51b1fa235021.jpg" width="50%" />
 
 <br />
@@ -28,7 +34,7 @@
 
 - 소스코드의 의존성은 반드시 안쪽으로, 고수준의 정책을 향해야 한다.
 - 내부의 원은 바깥 원의 데이터 형식도 사용해서는 안된다. 즉, 외부가 내부에 영향을 미쳐서는 절대로 안된다.
-- 이는 DTO라는 개념으로 이어질 수 있는데, 나중에 다루자.
+- 이는 DTO라는 개념으로 이어질 수 있는데, 나중에 다루자. (DTO를 통해 외부의 데이터를 내부에서 쓸 수 있도록 전환한다.)
 
 ### 엔티티 (Entity)
 
@@ -50,8 +56,21 @@
 
 ### 인터페이스 어댑터
 
-- 
+- Gateways, Controllers, Presenters가 속해 있는 Layer
+- UseCases에서 가장 편리한 데이터 타입에서 DB, UI 등과 같은 외부 프레임워크에 가장 편리한 format으로 변환하는 곳이다.
 
+- iQA 프로젝트에서는 이 층의 구현이 UseCase와 합쳐져 있다.
+- 아래와 같이 UseCase에 선언하고 Presesntation Layer에서 `QuestionInfoList`를 받아서 사용한다.
+```swift
+typealias DateString = String
+typealias AnswerCount = Int
+typealias QuestionListInformation = ([Question],[AnswerCount],[DateString])
+
+let questionList = CurrentValueSubject<QuestionInfoList, Never>([])
+```
+
+### Frameworks and Drivers
+- 
 
 
 
