@@ -61,6 +61,7 @@
 
 - iQA 프로젝트에서는 이 층의 구현이 UseCase와 합쳐져 있다.
 - 아래와 같이 UseCase에 선언하고 Presesntation Layer에서 `QuestionInfoList`를 받아서 사용한다.
+
 ```swift
 typealias DateString = String
 typealias AnswerCount = Int
